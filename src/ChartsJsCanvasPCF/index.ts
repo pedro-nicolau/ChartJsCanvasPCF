@@ -1,12 +1,17 @@
 import { Chart, registerables } from 'chart.js';
+import zoomPlugin from 'chartjs-plugin-zoom';
+import annotationPlugin from 'chartjs-plugin-annotation';
+
 Chart.register(...registerables);
+Chart.register(zoomPlugin);
+Chart.register(annotationPlugin);
 
 interface IInputs {
     data: ComponentFramework.PropertyTypes.StringProperty;
     options: ComponentFramework.PropertyTypes.StringProperty;
     type: ComponentFramework.PropertyTypes.StringProperty;
     labelSize: ComponentFramework.PropertyTypes.NumberProperty;
-    fontType: ComponentFramework.PropertyTypes.StringProperty; 
+    fontType: ComponentFramework.PropertyTypes.StringProperty;
 }
 
 interface IOutputs {
@@ -14,7 +19,7 @@ interface IOutputs {
     lastSelected?: string;
 }
 
-export class ChartsJsCanvasPCF implements ComponentFramework.StandardControl<IInputs, IOutputs> {
+export class ChartsJsCanvasPCF0017 implements ComponentFramework.StandardControl<IInputs, IOutputs> {
 
     private _container: HTMLDivElement;
     private _canvas: HTMLCanvasElement;
@@ -84,6 +89,28 @@ export class ChartsJsCanvasPCF implements ComponentFramework.StandardControl<IIn
                         beginAtZero: true
                     }
                 },
+                plugins: {
+                    zoom: {
+                        zoom: {
+                            wheel: { enabled: true },
+                            pinch: { enabled: true },
+                            mode: "xy"
+                        },
+                        pan: {
+                            enabled: true,
+                            mode: "xy"
+                        }
+                    },
+                    annotation: {
+                        annotations: {
+                            line1: {
+                                type: "line",
+                                yMin: 10,
+                                yMax: 10
+                            }
+                        }
+                    }
+                },
                 onClick: (event: any, elements: string | any[]) => {
                     if (elements.length > 0) {
                         const chartElement = elements[0];
@@ -104,8 +131,8 @@ export class ChartsJsCanvasPCF implements ComponentFramework.StandardControl<IIn
             const data = JSON.parse(context.parameters.data.raw || "{}");
             let options = JSON.parse(context.parameters.options.raw || "{}");
             const chartType = context.parameters.type.raw as any || 'bar';
-            const labelSize = context.parameters.labelSize.raw || 10; 
-            const fontType = context.parameters.fontType.raw || 'Arial'; 
+            const labelSize = context.parameters.labelSize.raw || 10;
+            const fontType = context.parameters.fontType.raw || 'Arial';
 
             options = {
                 ...options,
@@ -120,7 +147,7 @@ export class ChartsJsCanvasPCF implements ComponentFramework.StandardControl<IIn
                 },
             };
 
-            if ((context.parameters.data.raw !== this._previousData) 
+            if ((context.parameters.data.raw !== this._previousData)
                 || (context.parameters.options.raw !== this._previousOptions)
                 || (chartType !== this._previousType)
                 || (labelSize !== this._previousLabelSize)
@@ -129,7 +156,7 @@ export class ChartsJsCanvasPCF implements ComponentFramework.StandardControl<IIn
                 //private _previousType: string;
                 //private _previousLabelSize: number;
                 //private _previousFontType: string;
-                
+
                 if (this._chart) {
                     this._chart.destroy();
                 }
