@@ -23,9 +23,13 @@
     <property name="type" display-name-key="type" description-key="chart type" of-type="SingleLine.Text" usage="bound" required="true" />
     <property name="labelSize" display-name-key="Label Size" description-key="Size of the label" of-type="Whole.None" usage="bound" required="true" />
     <property name="fontType" display-name-key="Font Type" description-key="Type of the font" of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="minDate" display-name-key="Min Date" description-key="Minimum date for slider scale (start/left)" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="maxDate" display-name-key="Max Date" description-key="Maximum date for slider scale (end/right)" of-type="SingleLine.Text" usage="bound" required="false" />
     
     <property name="selectedItem" display-name-key="Selected Item" description-key="The ID of the selected item" of-type="SingleLine.Text" usage="output" />
     <property name="lastSelected" display-name-key="Selected Time" description-key="Unix epoch of the selection" of-type="SingleLine.Text" usage="output" />
+    <property name="startDate" display-name-key="Start Date" description-key="Selected start date from date range slider" of-type="SingleLine.Text" usage="output" />
+    <property name="endDate" display-name-key="End Date" description-key="Selected end date from date range slider" of-type="SingleLine.Text" usage="output" />
     <!--
       Property node's of-type attribute can be of-type-group attribute.
       Example:
